@@ -30,9 +30,12 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     register,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
   });
+
+  const phone = watch("phone");
 
   const getMethodName = () => {
     if (paymentMethod === "mpesa") return "M-Pesa";
@@ -40,9 +43,36 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     return "";
   };
 
+  const getPhonePlaceholder = () => {
+    if (paymentMethod === "mpesa") return "84/85XXXXXXX";
+    if (paymentMethod === "emola") return "86/87XXXXXXX";
+    return "Insira seu celular";
+  };
+
+  const validatePhoneForMethod = (phoneNumber: string): boolean => {
+    const cleanPhone = phoneNumber.replace(/\D/g, "");
+    
+    if (paymentMethod === "mpesa") {
+      return cleanPhone.startsWith("84") || cleanPhone.startsWith("85");
+    }
+    if (paymentMethod === "emola") {
+      return cleanPhone.startsWith("86") || cleanPhone.startsWith("87");
+    }
+    return true;
+  };
+
   const onSubmit = async (data: CheckoutFormData) => {
     if (!paymentMethod) {
       toast.error("Por favor, selecione um método de pagamento");
+      return;
+    }
+
+    if (!validatePhoneForMethod(data.phone)) {
+      if (paymentMethod === "mpesa") {
+        toast.error("Para M-Pesa, o número deve começar com 84 ou 85");
+      } else {
+        toast.error("Para e-Mola, o número deve começar com 86 ou 87");
+      }
       return;
     }
 
@@ -68,6 +98,16 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const getButtonStyles = () => {
+    if (!paymentMethod) {
+      return "bg-muted text-muted-foreground";
+    }
+    if (paymentMethod === "mpesa") {
+      return "bg-primary hover:bg-primary/90 text-primary-foreground";
+    }
+    return "bg-secondary hover:bg-secondary/90 text-secondary-foreground";
   };
 
   return (
@@ -128,7 +168,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         <div className="pt-2">
           <div className="flex items-center gap-2 px-4 py-3 bg-muted rounded-lg border border-border">
             <span className="text-foreground font-medium">+258</span>
-            <span className="text-muted-foreground">86/87XXXXXXXX</span>
+            <span className="text-muted-foreground">{getPhonePlaceholder()}</span>
           </div>
         </div>
       )}
@@ -136,7 +176,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
       <Button
         type="submit"
         disabled={isSubmitting || !paymentMethod}
-        className="w-full h-14 text-lg font-medium bg-secondary hover:bg-secondary/90 text-secondary-foreground rounded-lg"
+        className={`w-full h-14 text-lg font-medium rounded-lg ${getButtonStyles()}`}
       >
         {isSubmitting 
           ? "Processando..." 
