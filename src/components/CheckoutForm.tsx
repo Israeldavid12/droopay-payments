@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,7 +11,7 @@ import PaymentMethodSelector from "./PaymentMethodSelector";
 const checkoutSchema = z.object({
   name: z.string().trim().min(1, "Nome é obrigatório").max(100, "Nome muito longo"),
   email: z.string().trim().email("Email inválido").max(255, "Email muito longo"),
-  phone: z.string().trim().min(9, "Contacto inválido").max(15, "Contacto muito longo"),
+  phone: z.string().trim().min(9, "Contacto inválido").max(9, "Máximo 9 dígitos"),
 });
 
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
@@ -25,17 +25,38 @@ interface CheckoutFormProps {
 const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
   const [paymentMethod, setPaymentMethod] = useState<"mpesa" | "emola" | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     watch,
+    setValue,
   } = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
   });
 
   const phone = watch("phone");
+
+  useEffect(() => {
+    if (phone && paymentMethod) {
+      const cleanPhone = phone.replace(/\D/g, "");
+      if (cleanPhone.length >= 2) {
+        if (paymentMethod === "mpesa" && !cleanPhone.startsWith("84") && !cleanPhone.startsWith("85")) {
+          setPhoneError("M-Pesa: número deve começar com 84 ou 85");
+        } else if (paymentMethod === "emola" && !cleanPhone.startsWith("86") && !cleanPhone.startsWith("87")) {
+          setPhoneError("e-Mola: número deve começar com 86 ou 87");
+        } else {
+          setPhoneError(null);
+        }
+      } else {
+        setPhoneError(null);
+      }
+    } else {
+      setPhoneError(null);
+    }
+  }, [phone, paymentMethod]);
 
   const getMethodName = () => {
     if (paymentMethod === "mpesa") return "M-Pesa";
@@ -44,9 +65,9 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
   };
 
   const getPhonePlaceholder = () => {
-    if (paymentMethod === "mpesa") return "84/85XXXXXXX";
-    if (paymentMethod === "emola") return "86/87XXXXXXX";
-    return "Insira seu celular";
+    if (paymentMethod === "mpesa") return "84XXXXXXX ou 85XXXXXXX";
+    if (paymentMethod === "emola") return "86XXXXXXX ou 87XXXXXXX";
+    return "Número de telefone";
   };
 
   const validatePhoneForMethod = (phoneNumber: string): boolean => {
@@ -110,6 +131,11 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     return "bg-secondary hover:bg-secondary/90 text-secondary-foreground";
   };
 
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/\D/g, "").slice(0, 9);
+    setValue("phone", value);
+  };
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="space-y-2">
@@ -165,17 +191,32 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
       />
 
       {paymentMethod && (
-        <div className="pt-2">
-          <div className="flex items-center gap-2 px-4 py-3 bg-muted rounded-lg border border-border">
-            <span className="text-foreground font-medium">+258</span>
-            <span className="text-muted-foreground">{getPhonePlaceholder()}</span>
+        <div className="space-y-2">
+          <Label className="text-foreground font-medium">
+            Número {getMethodName()} <span className="text-primary">*</span>
+          </Label>
+          <div className="flex items-center h-12 border border-border rounded-lg overflow-hidden bg-card focus-within:ring-2 focus-within:ring-ring">
+            <span className="px-3 text-foreground font-medium bg-muted h-full flex items-center border-r border-border">
+              +258
+            </span>
+            <input
+              type="tel"
+              placeholder={getPhonePlaceholder()}
+              value={phone || ""}
+              onChange={handlePhoneChange}
+              className="flex-1 h-full px-3 bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
+              maxLength={9}
+            />
           </div>
+          {phoneError && (
+            <p className="text-sm text-destructive">{phoneError}</p>
+          )}
         </div>
       )}
 
       <Button
         type="submit"
-        disabled={isSubmitting || !paymentMethod}
+        disabled={isSubmitting || !paymentMethod || !!phoneError}
         className={`w-full h-14 text-lg font-medium rounded-lg ${getButtonStyles()}`}
       >
         {isSubmitting 
