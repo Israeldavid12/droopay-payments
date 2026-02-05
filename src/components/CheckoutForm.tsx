@@ -1,0 +1,136 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import PaymentMethodSelector from "./PaymentMethodSelector";
+
+const checkoutSchema = z.object({
+  name: z.string().trim().min(1, "Nome é obrigatório").max(100, "Nome muito longo"),
+  email: z.string().trim().email("Email inválido").max(255, "Email muito longo"),
+  phone: z.string().trim().min(9, "Contacto inválido").max(15, "Contacto muito longo"),
+});
+
+type CheckoutFormData = z.infer<typeof checkoutSchema>;
+
+interface CheckoutFormProps {
+  productName: string;
+  price: number;
+  onSuccess?: () => void;
+}
+
+const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
+  const [paymentMethod, setPaymentMethod] = useState<"mpesa" | "emola" | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<CheckoutFormData>({
+    resolver: zodResolver(checkoutSchema),
+  });
+
+  const onSubmit = async (data: CheckoutFormData) => {
+    if (!paymentMethod) {
+      toast.error("Por favor, selecione um método de pagamento");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Simulate API call - in production, this would call the DropPay API
+      console.log("Payment request:", {
+        ...data,
+        amount: price,
+        payment_number: `258${data.phone}`,
+        reference: `ORDER-${Date.now()}`,
+        product_name: productName,
+        buyer_name: data.name,
+        method: paymentMethod,
+      });
+
+      // Simulate processing
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      toast.success("Pagamento iniciado! Verifique seu telefone.");
+      onSuccess?.();
+    } catch (error) {
+      toast.error("Erro ao processar pagamento. Tente novamente.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="name" className="text-foreground font-medium">
+          Seu nome <span className="text-primary">*</span>
+        </Label>
+        <Input
+          id="name"
+          placeholder="Insira seu nome"
+          className="h-12 border-border focus:border-primary"
+          {...register("name")}
+        />
+        {errors.name && (
+          <p className="text-sm text-destructive">{errors.name.message}</p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="email" className="text-foreground font-medium">
+          E-mail <span className="text-primary">*</span>
+        </Label>
+        <Input
+          id="email"
+          type="email"
+          placeholder="Insira seu e-mail"
+          className="h-12 border-border focus:border-primary"
+          {...register("email")}
+        />
+        {errors.email && (
+          <p className="text-sm text-destructive">{errors.email.message}</p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="phone" className="text-foreground font-medium">
+          Contacto <span className="text-primary">*</span>
+        </Label>
+        <Input
+          id="phone"
+          type="tel"
+          placeholder="Insira seu celular"
+          className="h-12 border-border focus:border-primary"
+          {...register("phone")}
+        />
+        {errors.phone && (
+          <p className="text-sm text-destructive">{errors.phone.message}</p>
+        )}
+      </div>
+
+      <div className="pt-4 border-t border-border">
+        <PaymentMethodSelector
+          selected={paymentMethod}
+          onSelect={setPaymentMethod}
+        />
+      </div>
+
+      <Button
+        type="submit"
+        disabled={isSubmitting || !paymentMethod}
+        className="w-full h-14 text-lg font-bold bg-success hover:bg-success/90 text-success-foreground"
+      >
+        {isSubmitting ? "Processando..." : "Pagar Agora"}
+      </Button>
+    </form>
+  );
+};
+
+export default CheckoutForm;
