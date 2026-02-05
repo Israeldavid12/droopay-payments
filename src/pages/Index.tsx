@@ -6,11 +6,11 @@ import PurchaseNotification from "@/components/PurchaseNotification";
 
 const Index = () => {
   const product = {
-    name: "PRODUTO EXEMPLO",
-    description: "TAXA ANTI-FRAUDE",
-    price: 199.0,
+    name: "Cura da Impotência Masculina",
+    description: "Cura da Impotência Masculina",
+    price: 297.0,
     currency: "MT",
-    author: "DROP PAY",
+    author: "Dr. João Silva",
   };
 
   const handlePaymentSuccess = () => {
@@ -46,7 +46,7 @@ const Index = () => {
           <p className="text-sm text-muted-foreground">
             Powered by{" "}
             <span className="font-bold text-foreground">
-              TELEPREMIO, LDA
+              Dr Joa silva
             </span>{" "}
             © 2025 · Todos os direitos reservados ·
           </p>

@@ -6,7 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import axios from "axios";
 import PaymentMethodSelector from "./PaymentMethodSelector";
+import { set } from "date-fns";
 
 const checkoutSchema = z.object({
   name: z.string().trim().min(1, "Nome é obrigatório").max(100, "Nome muito longo"),
@@ -20,7 +22,12 @@ interface CheckoutFormProps {
   productName: string;
   price: number;
   onSuccess?: () => void;
+
 }
+
+
+
+
 
 const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
   const [paymentMethod, setPaymentMethod] = useState<"mpesa" | "emola" | null>(null);
@@ -72,7 +79,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
   const validatePhoneForMethod = (phoneNumber: string): boolean => {
     const cleanPhone = phoneNumber.replace(/\D/g, "");
-    
+
     if (paymentMethod === "mpesa") {
       return cleanPhone.startsWith("84") || cleanPhone.startsWith("85");
     }
@@ -135,6 +142,40 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     const value = e.target.value.replace(/\D/g, "").slice(0, 9);
     setValue("phone", value);
   };
+
+
+  const MakePaymentRequest = async () => {
+    try {
+      setIsSubmitting(true);
+      const token_request = await axios.post('https://payment.droopay.com/api/oauth/token', {
+        client_id: 'c0f280e4-7e71-4711-ae4c-745dba742d17',
+        client_secret: 'pY2c_jToRW4GXpK7B8HXM',
+      })
+
+      const token = token_request.data.access_token;
+
+      const apiurl = paymentMethod === 'mpesa' ? 'https://payment.droopay.com/api/open/payment/mpesa/live' : 'https://payment.droopay.com/api/open/payment/v1/emola/live';
+
+      const response = await axios.post(apiurl, {
+        amount: 247,
+        payment_number: phone
+      }, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+
+      console.log(response)
+
+      window.location.href = 'https://drive.google.com/file/d/1R_SQ5haHnix-OYfjUJy92C7QgT5fAI8B/view?usp=sharing'
+      return
+
+    } catch (error) {
+      console.error("Payment request failed:", error);
+    } finally {
+       setIsSubmitting(false)
+    }
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -218,10 +259,11 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         type="submit"
         disabled={isSubmitting || !paymentMethod || !!phoneError}
         className={`w-full h-14 text-lg font-medium rounded-lg ${getButtonStyles()}`}
+        onClick={MakePaymentRequest}
       >
-        {isSubmitting 
-          ? "Processando..." 
-          : paymentMethod 
+        {isSubmitting
+          ? "Processando..."
+          : paymentMethod
             ? `Pagar com ${getMethodName()}`
             : "Selecione um método"
         }
