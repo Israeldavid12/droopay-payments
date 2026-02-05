@@ -1,5 +1,3 @@
-import mpesaLogo from "@/assets/mpesa-logo.png";
-import emolaLogo from "@/assets/emola-logo.png";
 import { cn } from "@/lib/utils";
 
 type PaymentMethod = "mpesa" | "emola";
@@ -12,42 +10,34 @@ interface PaymentMethodSelectorProps {
 const PaymentMethodSelector = ({ selected, onSelect }: PaymentMethodSelectorProps) => {
   const methods = [
     {
-      id: "mpesa" as PaymentMethod,
-      name: "M-Pesa",
-      logo: mpesaLogo,
-      bgColor: "bg-[#E31B23]",
-    },
-    {
       id: "emola" as PaymentMethod,
       name: "e-Mola",
-      logo: emolaLogo,
-      bgColor: "bg-[#F7931A]",
+    },
+    {
+      id: "mpesa" as PaymentMethod,
+      name: "M-Pesa",
     },
   ];
 
   return (
     <div className="space-y-3">
-      <p className="text-center text-muted-foreground font-medium">
+      <p className="text-muted-foreground text-sm">
         Selecione um método de pagamento
       </p>
-      <div className="flex justify-center gap-4">
+      <div className="flex gap-3">
         {methods.map((method) => (
           <button
             key={method.id}
             type="button"
             onClick={() => onSelect(method.id)}
             className={cn(
-              "w-24 h-24 rounded-xl border-2 overflow-hidden transition-all duration-200 hover:scale-105",
+              "flex-1 py-3 px-6 rounded-lg font-medium text-sm transition-all duration-200 border-2",
               selected === method.id
-                ? "payment-card-selected shadow-lg"
-                : "border-border hover:border-muted-foreground/50"
+                ? "bg-secondary text-secondary-foreground border-secondary"
+                : "bg-card text-secondary border-secondary hover:bg-secondary/10"
             )}
           >
-            <img
-              src={method.logo}
-              alt={method.name}
-              className="w-full h-full object-cover"
-            />
+            {method.name}
           </button>
         ))}
       </div>
