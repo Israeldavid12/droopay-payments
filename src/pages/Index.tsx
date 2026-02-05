@@ -5,7 +5,6 @@ import CheckoutForm from "@/components/CheckoutForm";
 import PurchaseNotification from "@/components/PurchaseNotification";
 
 const Index = () => {
-  // Demo product data - in production, this would come from props or API
   const product = {
     name: "PRODUTO EXEMPLO",
     description: "TAXA ANTI-FRAUDE",
@@ -43,14 +42,17 @@ const Index = () => {
           </div>
         </div>
         
-        <footer className="text-center py-4">
+        <footer className="text-center py-4 space-y-1">
           <p className="text-sm text-muted-foreground">
-            Powered By{" "}
-            <span className="font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              DROP PAY
+            Powered by{" "}
+            <span className="font-bold text-foreground">
+              TELEPREMIO, LDA
             </span>{" "}
-            © 2025 - Todos os direitos
+            © 2025 · Todos os direitos reservados ·
           </p>
+          <a href="#" className="text-sm text-secondary hover:underline">
+            Dúvidas sobre este produto
+          </a>
         </footer>
       </main>
       

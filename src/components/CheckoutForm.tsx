@@ -34,6 +34,12 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     resolver: zodResolver(checkoutSchema),
   });
 
+  const getMethodName = () => {
+    if (paymentMethod === "mpesa") return "M-Pesa";
+    if (paymentMethod === "emola") return "e-Mola";
+    return "";
+  };
+
   const onSubmit = async (data: CheckoutFormData) => {
     if (!paymentMethod) {
       toast.error("Por favor, selecione um método de pagamento");
@@ -43,7 +49,6 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     setIsSubmitting(true);
 
     try {
-      // Simulate API call - in production, this would call the DropPay API
       console.log("Payment request:", {
         ...data,
         amount: price,
@@ -54,7 +59,6 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         method: paymentMethod,
       });
 
-      // Simulate processing
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       toast.success("Pagamento iniciado! Verifique seu telefone.");
@@ -75,7 +79,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         <Input
           id="name"
           placeholder="Insira seu nome"
-          className="h-12 border-border focus:border-primary"
+          className="h-12 border-border focus:border-primary bg-card"
           {...register("name")}
         />
         {errors.name && (
@@ -91,7 +95,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
           id="email"
           type="email"
           placeholder="Insira seu e-mail"
-          className="h-12 border-border focus:border-primary"
+          className="h-12 border-border focus:border-primary bg-card"
           {...register("email")}
         />
         {errors.email && (
@@ -107,7 +111,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
           id="phone"
           type="tel"
           placeholder="Insira seu celular"
-          className="h-12 border-border focus:border-primary"
+          className="h-12 border-border focus:border-primary bg-card"
           {...register("phone")}
         />
         {errors.phone && (
@@ -115,19 +119,31 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         )}
       </div>
 
-      <div className="pt-4 border-t border-border">
-        <PaymentMethodSelector
-          selected={paymentMethod}
-          onSelect={setPaymentMethod}
-        />
-      </div>
+      <PaymentMethodSelector
+        selected={paymentMethod}
+        onSelect={setPaymentMethod}
+      />
+
+      {paymentMethod && (
+        <div className="pt-2">
+          <div className="flex items-center gap-2 px-4 py-3 bg-muted rounded-lg border border-border">
+            <span className="text-foreground font-medium">+258</span>
+            <span className="text-muted-foreground">86/87XXXXXXXX</span>
+          </div>
+        </div>
+      )}
 
       <Button
         type="submit"
         disabled={isSubmitting || !paymentMethod}
-        className="w-full h-14 text-lg font-bold bg-success hover:bg-success/90 text-success-foreground"
+        className="w-full h-14 text-lg font-medium bg-secondary hover:bg-secondary/90 text-secondary-foreground rounded-lg"
       >
-        {isSubmitting ? "Processando..." : "Pagar Agora"}
+        {isSubmitting 
+          ? "Processando..." 
+          : paymentMethod 
+            ? `Pagar com ${getMethodName()}`
+            : "Selecione um método"
+        }
       </Button>
     </form>
   );
