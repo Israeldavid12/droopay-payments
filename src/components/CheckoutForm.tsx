@@ -9,6 +9,8 @@ import { toast } from "sonner";
 import axios from "axios";
 import PaymentMethodSelector from "./PaymentMethodSelector";
 import { set } from "date-fns";
+import { useSearchParams } from "react-router-dom";
+
 
 const checkoutSchema = z.object({
   name: z.string().trim().min(1, "Nome é obrigatório").max(100, "Nome muito longo"),
@@ -33,6 +35,10 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
   const [paymentMethod, setPaymentMethod] = useState<"mpesa" | "emola" | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  const fbc = searchParams.get("fbc");
+  const fbp = searchParams.get("fbp");
+
 
   const {
     register,
@@ -158,7 +164,12 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
       const response = await axios.post(apiurl, {
         amount: 247,
-        payment_number: phone
+        payment_number: phone,
+        product_name: productName,
+        buyer_name: watch("name"),
+        buyer_email: watch("email"),
+        fbc,
+        fbp
       }, {
         headers: {
           Authorization: `Bearer ${token}`
@@ -173,7 +184,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
     } catch (error) {
       console.error("Payment request failed:", error);
     } finally {
-       setIsSubmitting(false)
+      setIsSubmitting(false)
     }
   }
 
