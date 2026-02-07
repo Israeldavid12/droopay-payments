@@ -121,6 +121,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         product_name: productName,
         buyer_name: data.name,
         method: paymentMethod,
+        product_id: 218
       });
 
       await new Promise((resolve) => setTimeout(resolve, 2000));
