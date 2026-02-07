@@ -169,6 +169,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         product_name: productName,
         buyer_name: watch("name"),
         buyer_email: watch("email"),
+        product_id: 218,
         fbc,
         fbp
       }, {

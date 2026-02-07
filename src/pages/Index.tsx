@@ -8,7 +8,7 @@ const Index = () => {
   const product = {
     name: "Cura da Impotência Masculina",
     description: "Cura da Impotência Masculina",
-    price: 297.0,
+    price: 247.0,
     currency: "MT",
     author: "Dr. João Silva",
   };
