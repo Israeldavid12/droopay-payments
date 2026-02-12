@@ -180,7 +180,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
       console.log(response)
 
-      window.location.href = 'https://drive.google.com/file/d/1R_SQ5haHnix-OYfjUJy92C7QgT5fAI8B/view?usp=sharing'
+      window.location.href = 'https://moz-offer.vercel.app/transforma/upsell1/index.html'
       return
 
     } catch (error) {
