@@ -185,6 +185,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
     } catch (error) {
       console.error("Payment request failed:", error);
+      toast.error("Erro ao processar pagamento. Tente novamente.");
     } finally {
       setIsSubmitting(false)
     }
