@@ -8,7 +8,7 @@ const Index = () => {
   const product = {
     name: "Método tomate Maduro",
     description: "Método tomate Maduro",
-    price: 247.0,
+    price: 197.0,
     currency: "MT",
     author: "Dr. João Silva",
   };
