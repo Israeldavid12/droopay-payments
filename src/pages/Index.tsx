@@ -6,8 +6,8 @@ import PurchaseNotification from "@/components/PurchaseNotification";
 
 const Index = () => {
   const product = {
-    name: "Cura da Impotência Masculina",
-    description: "Cura da Impotência Masculina",
+    name: "Método tomate Maduro",
+    description: "Método tomate Maduro",
     price: 247.0,
     currency: "MT",
     author: "Dr. João Silva",
