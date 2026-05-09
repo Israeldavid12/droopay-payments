@@ -58,8 +58,8 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
       if (cleanPhone.length >= 2) {
         if (paymentMethod === "mpesa" && !cleanPhone.startsWith("84") && !cleanPhone.startsWith("85")) {
           setPhoneError("M-Pesa: número deve começar com 84 ou 85");
-        } else if (paymentMethod === "emola" && !cleanPhone.startsWith("86") && !cleanPhone.startsWith("87")) {
-          setPhoneError("e-Mola: número deve começar com 86 ou 87");
+        } else if (paymentMethod === "emola" && !cleanPhone.startsWith("86") && !cleanPhone.startsWith("87") && !cleanPhone.startsWith("88")) {
+          setPhoneError("e-Mola: número deve começar com 86 ou 87 ou 88");
         } else {
           setPhoneError(null);
         }
@@ -79,7 +79,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
   const getPhonePlaceholder = () => {
     if (paymentMethod === "mpesa") return "84XXXXXXX ou 85XXXXXXX";
-    if (paymentMethod === "emola") return "86XXXXXXX ou 87XXXXXXX";
+    if (paymentMethod === "emola") return "86XXXXXXX ou 87XXXXXXX ou 88XXXXXXX";
     return "Número de telefone";
   };
 
@@ -90,7 +90,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
       return cleanPhone.startsWith("84") || cleanPhone.startsWith("85");
     }
     if (paymentMethod === "emola") {
-      return cleanPhone.startsWith("86") || cleanPhone.startsWith("87");
+      return cleanPhone.startsWith("86") || cleanPhone.startsWith("87") || cleanPhone.startsWith("88");
     }
     return true;
   };
@@ -105,7 +105,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
       if (paymentMethod === "mpesa") {
         toast.error("Para M-Pesa, o número deve começar com 84 ou 85");
       } else {
-        toast.error("Para e-Mola, o número deve começar com 86 ou 87");
+        toast.error("Para e-Mola, o número deve começar com 86 ou 87 ou 88");
       }
       return;
     }
