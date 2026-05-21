@@ -38,6 +38,30 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
   const [searchParams] = useSearchParams();
   const fbc = searchParams.get("fbc");
   const fbp = searchParams.get("fbp");
+  const [clientIp, setClientIp] = useState<string>("");
+
+
+  useEffect(() => {
+    async function getIP() {
+      try {
+        const response = await fetch(
+          "https://api.ipify.org?format=json"
+        );
+
+        const data = await response.json();
+
+        setClientIp(data.ip);
+
+        console.log("IP:", data.ip);
+
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    getIP();
+  }, []);
+
 
 
   const {
@@ -171,7 +195,8 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         buyer_email: watch("email"),
         product_id: 218,
         fbc,
-        fbp
+        fbp,
+        client_ip_address: clientIp
       }, {
         headers: {
           Authorization: `Bearer ${token}`
