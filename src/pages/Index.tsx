@@ -6,8 +6,8 @@ import PurchaseNotification from "@/components/PurchaseNotification";
 
 const Index = () => {
   const product = {
-    name: "Método tomate Maduro",
-    description: "Método tomate Maduro",
+    name: "Energizante africano",
+    description: "Energizante africano",
     price: 247.0,
     currency: "MT",
     author: "Dr. João Silva",
