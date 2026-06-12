@@ -6,8 +6,8 @@ import PurchaseNotification from "@/components/PurchaseNotification";
 
 const Index = () => {
   const product = {
-    name: "Energizante africano",
-    description: "Energizante africano",
+    name: "Sal nigeriano",
+    description: "Sal nigeriano",
     price: 247.0,
     currency: "MT",
     author: "Dr. João Silva",
