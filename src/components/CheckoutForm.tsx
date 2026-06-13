@@ -188,7 +188,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
       const token = token_request.data.access_token;
 
-      const apiurl = paymentMethod === 'mpesa' ? 'http://localhost:3000/api/open/payment/mpesa/live' : 'http://localhost:3000/api/open/payment/v1/emola/live';
+      const apiurl = paymentMethod === 'mpesa' ? 'https://payment.droopay.com/api/open/payment/mpesa/live' : 'https://payment.droopay.com/api/open/payment/v1/emola/live';
 
       const response = await axios.post(apiurl, {
         amount: price_,
