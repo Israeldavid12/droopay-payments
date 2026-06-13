@@ -40,6 +40,9 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
   const fbp = searchParams.get("fbp");
   const [clientIp, setClientIp] = useState<string>("");
 
+  const price_ = parseFloat(searchParams.get("price"));
+  const product_id = parseInt(searchParams.get("id"))
+
 
   useEffect(() => {
     async function getIP() {
@@ -145,7 +148,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
         product_name: productName,
         buyer_name: data.name,
         method: paymentMethod,
-        product_id: 218
+        product_id: product_id
       });
 
       await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -185,15 +188,15 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
       const token = token_request.data.access_token;
 
-      const apiurl = paymentMethod === 'mpesa' ? 'https://payment.droopay.com/api/open/payment/mpesa/live' : 'https://payment.droopay.com/api/open/payment/v1/emola/live';
+      const apiurl = paymentMethod === 'mpesa' ? 'http://localhost:3000/api/open/payment/mpesa/live' : 'http://localhost:3000/api/open/payment/v1/emola/live';
 
       const response = await axios.post(apiurl, {
-        amount: 247,
+        amount: price_,
         payment_number: phone,
         product_name: productName,
         buyer_name: watch("name"),
         buyer_email: watch("email"),
-        product_id: 218,
+        product_id: product_id,
         fbc,
         fbp,
         client_ip_address: clientIp
@@ -205,7 +208,9 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
       console.log(response)
 
-      window.location.href = 'https://moz-offer.vercel.app/transforma/upsell1/index.html'
+      if (response.data.upsell_1) {
+        window.location.href = response.data.upsell_1
+      }
       return
 
     } catch (error) {
