@@ -42,6 +42,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
 
   const price_ = parseFloat(searchParams.get("price"));
   const product_id = parseInt(searchParams.get("id"))
+  const product_name = searchParams.get("name")
 
 
   useEffect(() => {
@@ -193,7 +194,7 @@ const CheckoutForm = ({ productName, price, onSuccess }: CheckoutFormProps) => {
       const response = await axios.post(apiurl, {
         amount: price_,
         payment_number: phone,
-        product_name: productName,
+        product_name: product_name,
         buyer_name: watch("name"),
         buyer_email: watch("email"),
         product_id: product_id,
