@@ -32,7 +32,7 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });  
-
+   
   async function getToken() {  
     try {
       const token_request = await axios.post('https://payment.droopay.com/api/oauth/token', {
