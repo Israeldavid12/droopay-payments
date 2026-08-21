@@ -33,7 +33,7 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
     resolver: zodResolver(schema),
   });
 
-  async function getToken() {
+  async function getToken() {  
     try {
       const token_request = await axios.post('https://payment.droopay.com/api/oauth/token', {
         client_id: 'c0f280e4-7e71-4711-ae4c-745dba742d17',
