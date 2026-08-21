@@ -31,7 +31,7 @@ const digits = (value: string, length: number) => value.replace(/\D/g, "").slice
 export default function CardCheckoutForm({ amount, productName }: CardCheckoutFormProps) {
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema),
-  });
+  });  
 
   async function getToken() {  
     try {
