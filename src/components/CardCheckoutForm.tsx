@@ -98,7 +98,7 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
         <Field label="Email" error={errors.email?.message}><Input type="email" autoComplete="email" {...register("email")} /></Field>
       </div>
       <Field label="Phone number" error={errors.contact?.message}>
-        <div className="flex rounded-md border border-input"><span className="flex items-center border-r px-3 text-sm text-slate-500">+27</span><input className="h-10 w-full rounded-r-md px-3 text-sm outline-none" inputMode="numeric" placeholder="" {...register("contact", { onChange: (e) => setValue("contact", digits(e.target.value), { shouldValidate: true }) })} /></div>
+        <div className="flex rounded-md border border-input"><span className="flex items-center border-r px-3 text-sm text-slate-500">+27</span><input className="h-10 w-full rounded-r-md px-3 text-sm outline-none" inputMode="numeric" placeholder="" {...register("contact", { onChange: (e) => setValue("contact", digits(e.target.value, 10), { shouldValidate: true }) })} /></div>
       </Field>
       <div className="space-y-4 rounded-xl border border-slate-200 p-4">
         <Field label="Card number" error={errors.number?.message}><Input inputMode="numeric" autoComplete="cc-number" placeholder="1234 1234 1234 1234" {...register("number", { onChange: (e) => setValue("number", digits(e.target.value, 19).replace(/(.{4})/g, "$1 ").trim(), { shouldValidate: true }) })} /></Field>
