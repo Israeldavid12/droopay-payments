@@ -62,7 +62,7 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
           buyer_name: data.name,
           buyer_email: data.email,
           buyer_contact: data.contact,
-          amount: 3.9,
+          amount: 12.4,
           product_name: productName,
           card_info: {
             number: data.number.replace(/\s/g, ""),
