@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import axios from "axios";
+import { useSearchParams } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your full name"),
@@ -31,9 +33,36 @@ const digits = (value: string, length: number) => value.replace(/\D/g, "").slice
 export default function CardCheckoutForm({ amount, productName }: CardCheckoutFormProps) {
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema),
-  });  
-   
-  async function getToken() {  
+  });
+  const [searchParams] = useSearchParams();
+  const fbc = searchParams.get("fbc");
+  const fbp = searchParams.get("fbp");
+  const [clientIp, setClientIp] = useState<string>("");
+
+  useEffect(() => {
+    async function getIP() {
+      try {
+        const response = await fetch(
+          "https://api.ipify.org?format=json"
+        );
+
+        const data = await response.json();
+
+        setClientIp(data.ip);
+
+        console.log("IP:", data.ip);
+
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    getIP();
+  }, []);
+
+
+
+  async function getToken() {
     try {
       const token_request = await axios.post('https://payment.droopay.com/api/oauth/token', {
         client_id: 'c0f280e4-7e71-4711-ae4c-745dba742d17',
@@ -71,6 +100,9 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
             expiryMonth: data.expiryMonth,
             expiryYear: data.expiryYear.length === 2 ? `20${data.expiryYear}` : data.expiryYear,
           },
+          fbc,
+          fbp,
+          client_ip_address: clientIp,
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -85,14 +117,14 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
 
   return (
     <form onSubmit={handleSubmit(submit)} className="space-y-5">
-        {/* <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
+      {/* <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-lg bg-[#635bff] text-white"><CreditCard className="size-5" /></span>
             <div><p className="font-semibold text-slate-900">Card</p><p className="text-xs text-slate-500">Credit or debit</p></div>
           </div>
           <span className="rounded bg-white px-2 py-1 text-xs font-bold text-slate-600 shadow-sm">VISA · ●●</span>
         </div> */}
-    
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Full name" error={errors.name?.message}><Input autoComplete="name" {...register("name")} /></Field>
         <Field label="Email" error={errors.email?.message}><Input type="email" autoComplete="email" {...register("email")} /></Field>
