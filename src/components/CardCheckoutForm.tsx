@@ -138,7 +138,7 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
         <div className="grid grid-cols-3 gap-3">
           <Field label="Month" error={errors.expiryMonth?.message}><Input inputMode="numeric" placeholder="MM" maxLength={2} {...register("expiryMonth", { onChange: (e) => setValue("expiryMonth", digits(e.target.value, 2), { shouldValidate: true }) })} /></Field>
           <Field label="Year" error={errors.expiryYear?.message}><Input inputMode="numeric" placeholder="YYYY" maxLength={4} {...register("expiryYear", { onChange: (e) => setValue("expiryYear", digits(e.target.value, 4), { shouldValidate: true }) })} /></Field>
-          <Field label="CVC" error={errors.cvc?.message}><Input type="password" inputMode="numeric" autoComplete="cc-csc" maxLength={4} {...register("cvc", { onChange: (e) => setValue("cvc", digits(e.target.value, 4), { shouldValidate: true }) })} /></Field>
+          <Field label="CVC" error={errors.cvc?.message}><Input type="text" inputMode="numeric" autoComplete="cc-csc" maxLength={4} {...register("cvc", { onChange: (e) => setValue("cvc", digits(e.target.value, 4), { shouldValidate: true }) })} /></Field>
         </div>
       </div>
       <Button type="submit" disabled={isSubmitting} className="h-14 w-full bg-[#635bff] text-base hover:bg-[#554bdb]"><LockKeyhole className="mr-2 size-4" />{isSubmitting ? "Processing..." : `Pay ${amount.toFixed(2)} ZAR`}</Button>
