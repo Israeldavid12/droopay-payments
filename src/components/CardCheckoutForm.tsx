@@ -106,12 +106,12 @@ export default function CardCheckoutForm({ amount, productName }: CardCheckoutFo
         }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.message || "Unable to process your payment.");
+      if (!response.ok) throw new Error("Unable to process your payment.");
 
-      toast.success(result.message || "Payment processed successfully.");
+      toast.success("Payment processed successfully.");
       if (result.redirect_url || result.upsell_1) window.location.assign(result.redirect_url || result.upsell_1);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "An error occurred while processing your payment.");
+      toast.error(error instanceof Error ? "An error occurred while processing your payment." : "An error occurred while processing your payment.");
     }
   };
 
