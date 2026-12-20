@@ -23,12 +23,14 @@ const ProductInfo = ({
 
   const price_ = parseFloat(searchParams.get("price"));
   const name = searchParams.get("name");
+  const image_url = searchParams.get("image_url");
+  console.log(image_url);
   return (
-    <div className="flex items-start gap-4 p-4">
-      {imageUrl && (
+    <div className="flex items-start gap-3 p-3">
+      {image_url && (
         <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
           <img
-            src={imageUrl}
+            src={image_url}
             alt={name}
             className="w-full h-full object-cover"
           />
