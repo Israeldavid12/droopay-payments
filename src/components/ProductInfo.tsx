@@ -35,7 +35,7 @@ const ProductInfo = ({
             className="w-full h-full object-cover"
           />
         </div>
-      )}
+      )} 
       <div className="flex-1">
         <p className="text-sm text-muted-foreground">Está a pagar:</p>
         <h2 className="font-bold text-foreground text-lg leading-tight">
