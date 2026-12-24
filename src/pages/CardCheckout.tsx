@@ -34,7 +34,7 @@ export default function CardCheckout() {
           </p>
         </div>
         <div className="p-5 sm:p-7">
-          <CardCheckoutForm amount={amount} productName={productName} />
+          <CardCheckoutForm amount={amount} />
         </div>
       </section>
     </main>
