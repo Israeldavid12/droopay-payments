@@ -24,16 +24,17 @@ declare global {
 
 type CardCheckoutFormProps = {
   amount: number;
+  offerId: string;
 };
 
-export default function CardCheckoutForm({ amount }: CardCheckoutFormProps) {
+export default function CardCheckoutForm({ amount, offerId }: CardCheckoutFormProps) {
   const { register } = useForm<PersonalData>();
 
   useEffect(() => {
     const scriptUrl = "https://checkout.hotmart.com/lib/hotmart-checkout-elements.js";
     const attachCheckout = () => {
       if (!window.checkoutElements) return;
-      const elements = window.checkoutElements.init("overlayCheckout", { off: "tsegvyub" });
+      const elements = window.checkoutElements.init("overlayCheckout", { off: offerId });
       elements.attach("#payment_button");
     };
 
@@ -53,7 +54,7 @@ export default function CardCheckoutForm({ amount }: CardCheckoutFormProps) {
     } else {
       script.addEventListener("load", attachCheckout, { once: true });
     }
-  }, []);
+  }, [offerId]);
 
   return (
     <div className="space-y-5">

@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 
 const DEFAULT_AMOUNT = 0.0;
 const DEFAULT_PRODUCT_NAME = "";
+const DEFAULT_HOTMART_OFFER_ID = "85wruzaz";
 
 function getAmount(value: string | null) {
   if (value === null) return DEFAULT_AMOUNT;
@@ -16,6 +17,7 @@ export default function CardCheckout() {
   const [searchParams] = useSearchParams();
   const productName = searchParams.get("name") || searchParams.get("product_name") || DEFAULT_PRODUCT_NAME;
   const amount = getAmount(searchParams.get("price"));
+  const offerId = searchParams.get("off") || searchParams.get("offer_id") || DEFAULT_HOTMART_OFFER_ID;
 
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-10">
@@ -34,7 +36,7 @@ export default function CardCheckout() {
           </p>
         </div>
         <div className="p-5 sm:p-7">
-          <CardCheckoutForm amount={amount} />
+          <CardCheckoutForm amount={amount} offerId={offerId} />
         </div>
       </section>
     </main>
